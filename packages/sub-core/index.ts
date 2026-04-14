@@ -475,15 +475,15 @@ export default function createExtension(pi: ExtensionAPI, deps: Dependencies = c
 
 	pi.on("tool_result", async (_event, ctx) => {
 		if (settings.behavior.refreshOnToolResult) {
-			await refresh(ctx, { force: true });
+			await refresh(ctx);
 		}
 		if (settings.statusRefresh.refreshOnToolResult) {
-			await refreshStatus(ctx, { force: true });
+			await refreshStatus(ctx);
 		}
 	});
 
 	pi.on("turn_end", async (_event, ctx) => {
-		await refresh(ctx, { force: true });
+		await refresh(ctx);
 	});
 
 	pi.on("session_switch", async (_event, ctx) => {
@@ -503,8 +503,8 @@ export default function createExtension(pi: ExtensionAPI, deps: Dependencies = c
 	pi.on("model_select" as unknown as "session_start", async (_event: unknown, ctx: ExtensionContext) => {
 		controllerState.currentProvider = undefined;
 		controllerState.cachedUsage = undefined;
-		void refresh(ctx, { force: true, allowStaleCache: true });
-		void refreshStatus(ctx, { force: true, allowStaleCache: true });
+		void refresh(ctx, { allowStaleCache: true });
+		void refreshStatus(ctx, { allowStaleCache: true });
 	});
 
 	pi.on("session_shutdown", async () => {
